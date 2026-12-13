@@ -1,0 +1,12 @@
+{
+  "name": "afivos.com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "sass": "^1.83.0",
+    "terser": "^5.37.0"
+  }
+}
