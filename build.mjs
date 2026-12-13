@@ -112,5 +112,5 @@ const js = await minify(readFileSync(join(SRC, "js/scripts.js"), "utf8"));
 writeFileSync(join(OUT, "js/scripts.min.js"), js.code);
 
 // 5. Root files
-for (const f of ["favicon.ico", "apple-touch-icon.png", "FivosAvgerinos_CV.pdf"]) cpSync(f, join(OUT, f));
+for (const f of ["favicon.ico", "apple-touch-icon.png"]) cpSync(f, join(OUT, f));
 console.log("done");
