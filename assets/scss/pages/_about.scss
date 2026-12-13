@@ -63,3 +63,16 @@
 		}
 	}
 }
+// "More?" is a button that looks like a link
+.link-button {
+	background: none;
+	border-top: 0;
+	border-left: 0;
+	border-right: 0;
+	font: inherit;
+	padding: 0;
+}
+
+.hiddenBioText:focus {
+	outline: none;
+}

@@ -1,33 +1,30 @@
 const nightSwitch = document.getElementById("darkMode");
-let mode = !!localStorage.getItem("mode") ? localStorage.getItem("mode") : "day";
+let mode = localStorage.getItem("mode") || "day";
 
 const applyMode = (mode) => {
     document.documentElement.setAttribute("user-color-mode", mode);
-    // const text = mode === "night" ? "&#x2600;" : "&#x25CF;";
-    // nightSwitch.innerHTML = text;
-}
+    if (nightSwitch) nightSwitch.setAttribute("aria-pressed", mode === "night" ? "true" : "false");
+};
 
 applyMode(mode);
 
-nightSwitch.addEventListener("click", () => {
-    mode = mode === "day" ? "night" : "day";
-    localStorage.setItem("mode", mode);
-    applyMode(mode);
-});
-
-function showMore() {
-    var x = document.getElementById("hiddenBioText");
-    var y = document.getElementById("hiddenBioButton");
-
-    x.classList.add('active');
-    y.style.display = "none";
+if (nightSwitch) {
+    nightSwitch.addEventListener("click", () => {
+        mode = mode === "day" ? "night" : "day";
+        localStorage.setItem("mode", mode);
+        applyMode(mode);
+    });
 }
 
-// const currentLocation = location.href;
-// const menuItem = document.querySelectorAll('a');
-// const menuLength = menuItem.length
-// for (let i = 0; i<menuLength; i++){
-//     if(menuItem[i].href === currentLocation){
-//         menuItem[i].className = "active"
-//     }
-// }
+// About page: "More?" reveals the longer bio
+const moreButton = document.getElementById("hiddenBioButton");
+if (moreButton) {
+    moreButton.addEventListener("click", () => {
+        const text = document.getElementById("hiddenBioText");
+        text.classList.add("active");
+        moreButton.setAttribute("aria-expanded", "true");
+        moreButton.style.display = "none";
+        text.setAttribute("tabindex", "-1");
+        text.focus();
+    });
+}

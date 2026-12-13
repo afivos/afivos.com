@@ -52,6 +52,7 @@ img {
 	background: $color-gray-lightest;
 	transition: all 0.25s;
 	width: 100%;
+	height: auto;
 }
 
 .title {
@@ -153,4 +154,11 @@ hr {
 .button:disabled {
   pointer-events: none;
   opacity: 0.25;
+}
+/* Visible focus for keyboard users */
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+	border-radius: 2px;
 }
