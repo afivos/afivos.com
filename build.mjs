@@ -35,7 +35,7 @@ for (const file of walk(imgSrc)) {
   if (![".png", ".gif", ".jpg", ".jpeg"].includes(ext)) continue;
   const meta = await sharp(file).metadata();
   sizes.set(url, { width: meta.width, height: meta.pageHeight || meta.height });
-  if (ext === ".png" || ext === ".gif") {
+  if ((ext === ".png" || ext === ".gif") && !process.env.DEV) {
     const buf = await sharp(file, { animated: true }).webp({ lossless: true, exact: true, effort: 4 }).toBuffer();
     if (buf.length < statSync(file).size) {
       const outWebp = out.replace(/\.(png|gif)$/i, ".webp");
