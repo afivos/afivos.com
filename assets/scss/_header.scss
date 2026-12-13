@@ -41,8 +41,7 @@
 	}
 }
 
-// Menu: fixed top right on larger screens, with a background so it
-// stays readable when content scrolls underneath it.
+// Menu: fixed top right on larger screens.
 .site-nav {
 	margin-bottom: 1.5rem;
 
@@ -53,9 +52,6 @@
 		right: calc(var(--gutter) - 0.75rem);
 		margin: 0;
 		padding: 0.5rem 0.75rem;
-		background: var(--bg);
-		border-radius: 999px;
-		transition: background-color 0.5s;
 	}
 
 	ul {
