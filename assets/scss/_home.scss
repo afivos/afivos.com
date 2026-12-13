@@ -1,0 +1,63 @@
+// ------------------------------
+// Homepage: list of projects (image left, text right)
+// ------------------------------
+
+.projects {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.project-card {
+	display: grid;
+	margin: 0 0 calc(var(--gutter) * 1.5);
+
+	@media (min-width: 1024px) {
+		grid-template-columns: 3fr 2fr;
+		margin-bottom: 0;
+	}
+
+	&__image {
+		margin: 0 var(--gutter) 1rem;
+
+		@media (min-width: 1024px) {
+			margin: 0 3.5vw 7.5vw var(--gutter);
+		}
+
+		a {
+			display: block;
+			border: 0;
+			border-radius: var(--radius);
+			transition: filter 0.25s;
+
+			&:hover {
+				filter: brightness(1.15);
+			}
+		}
+
+		img {
+			border-radius: var(--radius);
+		}
+	}
+
+	&__text {
+		margin: 0 var(--gutter);
+		max-width: 550px;
+
+		@media (min-width: 1024px) {
+			margin: -0.25vw var(--gutter) 9.5vw 0;
+		}
+	}
+
+	&__title {
+		font-size: inherit;
+		font-weight: inherit;
+		line-height: 1.5;
+		margin: 0;
+	}
+
+	&__summary {
+		color: var(--muted);
+		margin: 0;
+	}
+}

@@ -1,0 +1,40 @@
+// ------------------------------
+// Buttons and small components
+// ------------------------------
+
+.button {
+	display: inline-block;
+	padding: 0.35rem 0.75rem;
+	font-size: 0.9rem;
+	color: inherit;
+	border: 1px solid;
+	border-radius: 50px;
+	transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+
+	&::after {
+		content: "→";
+		display: inline-block;
+		padding-left: 0.25rem;
+		transition: transform 0.25s;
+	}
+
+	&[target="_blank"]::after {
+		content: "↗";
+	}
+
+	&:hover {
+		background: var(--fg);
+		border-color: var(--fg);
+		color: var(--bg);
+
+		&::after {
+			transform: translateX(0.25rem);
+		}
+	}
+}
+
+// External link shown on its own line in project pages
+.project-link {
+	display: inline-block;
+	margin: 0 0 1rem;
+}

@@ -1,30 +1,30 @@
-const nightSwitch = document.getElementById("darkMode");
-let mode = localStorage.getItem("mode") || "day";
+// Light/dark switch. The saved choice is applied in the page <head>
+// before anything is drawn; this file only handles the button.
+(function () {
+	var root = document.documentElement;
+	var toggle = document.getElementById("themeToggle");
+	if (!toggle) return;
 
-const applyMode = (mode) => {
-    document.documentElement.setAttribute("user-color-mode", mode);
-    if (nightSwitch) nightSwitch.setAttribute("aria-pressed", mode === "night" ? "true" : "false");
-};
+	function set(theme, save) {
+		root.dataset.theme = theme;
+		toggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+		if (save) {
+			try { localStorage.setItem("theme", theme); } catch (e) {}
+		}
+	}
 
-applyMode(mode);
+	set(root.dataset.theme || "light", false);
 
-if (nightSwitch) {
-    nightSwitch.addEventListener("click", () => {
-        mode = mode === "day" ? "night" : "day";
-        localStorage.setItem("mode", mode);
-        applyMode(mode);
-    });
-}
+	toggle.addEventListener("click", function () {
+		set(root.dataset.theme === "dark" ? "light" : "dark", true);
+	});
 
-// About page: "More?" reveals the longer bio
-const moreButton = document.getElementById("hiddenBioButton");
-if (moreButton) {
-    moreButton.addEventListener("click", () => {
-        const text = document.getElementById("hiddenBioText");
-        text.classList.add("active");
-        moreButton.setAttribute("aria-expanded", "true");
-        moreButton.style.display = "none";
-        text.setAttribute("tabindex", "-1");
-        text.focus();
-    });
-}
+	// Follow the system setting until the person picks one themselves
+	var saved = null;
+	try { saved = localStorage.getItem("theme"); } catch (e) {}
+	if (!saved && window.matchMedia) {
+		matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+			set(e.matches ? "dark" : "light", false);
+		});
+	}
+})();

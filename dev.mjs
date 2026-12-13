@@ -29,7 +29,9 @@ watch("assets", { recursive: true }, () => { clearTimeout(timer); timer = setTim
 createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
   let file = join("dist", path);
-  try { if ((await stat(file)).isDirectory()) file = join(file, "index.html"); } catch {}
+  try { if ((await stat(file)).isDirectory()) file = join(file, "index.html"); } catch {
+    if (!extname(file)) file += ".html"; // clean addresses: /about -> about.html
+  }
   try {
     const body = await readFile(file);
     res.writeHead(200, { "content-type": types[extname(file)] || "application/octet-stream" });

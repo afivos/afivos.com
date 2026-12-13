@@ -1,0 +1,106 @@
+// ------------------------------
+// Project pages
+// ------------------------------
+
+.project {
+	padding: 0 var(--gutter) 15vw;
+
+	&-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 0.5rem 0.75rem;
+	}
+
+	&-logo {
+		flex: none;
+		width: 2.5rem;
+		background: none;
+	}
+
+	&-title {
+		font-size: inherit;
+		font-weight: 600;
+		line-height: 1.25;
+		margin: -0.1rem 0 0;
+	}
+
+	&-roles {
+		color: var(--muted);
+		line-height: 1.25;
+		margin: 0;
+	}
+
+	&-intro {
+		color: var(--muted);
+		margin: 1rem 0 0;
+		max-width: var(--measure);
+	}
+
+	&-body {
+		margin-top: 2rem;
+
+		@media (min-width: 768px) {
+			margin-top: 3%;
+		}
+
+		> p,
+		> ul,
+		> ol,
+		> h2,
+		> h3,
+		> h4 {
+			max-width: var(--measure);
+		}
+
+		h2 {
+			font-size: 1.5rem;
+			margin: 2em 0 0.5em;
+		}
+
+		h3 {
+			font-size: 1.25rem;
+			margin: 1.75em 0 0.5em;
+		}
+
+		h4 {
+			font-size: 1.125rem;
+			margin: 1.5em 0 0.5em;
+		}
+	}
+
+	&-photo {
+		margin: 10% auto;
+
+		@media (min-width: 768px) {
+			margin: 6% auto;
+		}
+
+		img {
+			border-radius: var(--radius);
+		}
+	}
+
+	&-quote {
+		margin: 10% 0;
+		max-width: none !important;
+
+		blockquote,
+		&:is(blockquote) {
+			margin-left: 0;
+			margin-right: 0;
+		}
+
+		p {
+			font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem);
+			font-weight: 600;
+			line-height: 1.3;
+			margin: 0;
+		}
+
+		figcaption {
+			margin-top: 1.5rem;
+			font-weight: 600;
+		}
+	}
+}
